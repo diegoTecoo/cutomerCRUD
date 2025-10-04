@@ -11,8 +11,8 @@ namespace Data
 {
     public class DProduct
     {
-
-        public  string _connectionString = "Server=HUGO\\SQLEXPRESS01;Database=InvoicesCDB;" +
+        //LAB411-026\SQLEXPRESS
+        public  string _connectionString = "Server=LAB411-026\\SQLEXPRESS;Database=InvoicesCDB_;" +
             "Integrated Security=true; TrustServerCertificate=true";
         public List<Product> Read()
         {
