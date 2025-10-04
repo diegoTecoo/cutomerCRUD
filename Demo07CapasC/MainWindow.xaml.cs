@@ -1,51 +1,117 @@
-﻿using System.Text;
+﻿using System;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using Business;
+using Entity;
+
 namespace Demo07CapasC
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
+            LoadCustomers();
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void LoadCustomers()
         {
-            var business = new BProduct();
+            var business = new BCustomer();
             dataGrid.ItemsSource = business.Read();
         }
 
-        private void Button_Click_1(object sender, RoutedEventArgs e)
+        private void Button_LoadCustomers_Click(object sender, RoutedEventArgs e)
+        {
+            LoadCustomers();
+        }
+
+        private void Button_CreateCustomer_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                var business = new BProduct();
-                business.Create(new Entity.Product
+                var business = new BCustomer();
+                business.Create(new Customer
                 {
                     Name = txtName.Text,
-                    Price = Convert.ToDecimal(txtPrice.Text),
-                    Stock = Convert.ToInt32(txtStock.Text),
+                    Address = txtAddress.Text,
+                    Phone = txtPhone.Text
                 });
-                MessageBox.Show("Registro Exitoso");
+                MessageBox.Show("Cliente registrado exitosamente");
+                ClearInputs();
+                LoadCustomers();
             }
             catch (Exception ex)
             {
-
-                MessageBox.Show(ex.Message);
+                MessageBox.Show($"Error: {ex.Message}");
             }
-           
+        }
+
+        private void Button_UpdateCustomer_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (!int.TryParse(txtCustomerId.Text, out int id))
+                {
+                    MessageBox.Show("Seleccione un cliente válido para actualizar.");
+                    return;
+                }
+
+                var business = new BCustomer();
+                business.Update(new Customer
+                {
+                    CustomerId = id,
+                    Name = txtName.Text,
+                    Address = txtAddress.Text,
+                    Phone = txtPhone.Text
+                });
+                MessageBox.Show("Cliente actualizado exitosamente");
+                ClearInputs();
+                LoadCustomers();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
+
+        private void Button_DeleteCustomer_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (!int.TryParse(txtCustomerId.Text, out int id))
+                {
+                    MessageBox.Show("Seleccione un cliente válido para eliminar.");
+                    return;
+                }
+
+                var business = new BCustomer();
+                business.Delete(id);
+                MessageBox.Show("Cliente eliminado exitosamente");
+                ClearInputs();
+                LoadCustomers();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
+
+        private void DataGrid_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Customer selected)
+            {
+                txtCustomerId.Text = selected.CustomerId.ToString();
+                txtName.Text = selected.Name;
+                txtAddress.Text = selected.Address;
+                txtPhone.Text = selected.Phone;
+            }
+        }
+
+        private void ClearInputs()
+        {
+            txtCustomerId.Clear();
+            txtName.Clear();
+            txtAddress.Clear();
+            txtPhone.Clear();
         }
     }
 }

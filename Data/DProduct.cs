@@ -50,7 +50,7 @@ namespace Data
         {
             using (SqlConnection connection = new SqlConnection(_connectionString))
             {
-                using (SqlCommand command = new SqlCommand("InsertProduct", connection))
+                using (SqlCommand command = new SqlCommand("sp_InsertarProducto", connection))
                 {
                     command.CommandType = CommandType.StoredProcedure;
 
